@@ -9,10 +9,10 @@ import 'dart:js_interop';
 import 'dart:ui' as ui;
 import 'dart:ui_web' as ui_web;
 
+import 'package:dio/dio.dart';
 import 'package:extended_image_library/src/extended_image_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-import 'package:http_client_helper/http_client_helper.dart';
 import 'package:web/web.dart' as web;
 import 'extended_network_image_provider.dart' as extended_image_provider;
 // ignore: directives_ordering
@@ -80,7 +80,7 @@ class ExtendedNetworkImageProvider
   final bool cache;
 
   @override
-  final CancellationToken? cancelToken;
+  final CancelToken? cancelToken;
 
   @override
   final int retries;

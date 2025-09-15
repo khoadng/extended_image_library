@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui show Codec;
+import 'package:dio/dio.dart';
 import 'package:extended_image_library/src/extended_image_provider.dart';
 import 'package:extended_image_library/src/platform.dart';
 import 'package:flutter/foundation.dart';
@@ -75,7 +76,7 @@ class ExtendedNetworkImageProvider
 
   /// The token to cancel network request
   @override
-  final CancellationToken? cancelToken;
+  final CancelToken? cancelToken;
 
   /// Custom cache key
   @override
@@ -279,36 +280,11 @@ class ExtendedNetworkImageProvider
     return null;
   }
 
-  Future<HttpClientResponse> _getResponse(Uri resolved) async {
-    final HttpClientRequest request = await httpClient.getUrl(resolved);
-    headers?.forEach((String name, String value) {
-      request.headers.add(name, value);
-    });
-    final HttpClientResponse response = await request.close();
-    if (timeLimit != null) {
-      response.timeout(
-        timeLimit!,
-      );
-    }
-    return response;
-  }
-
   // Http get with cancel, delay try again
   Future<HttpClientResponse?> _tryGetResponse(
     Uri resolved,
   ) async {
-    cancelToken?.throwIfCancellationRequested();
-    return await RetryHelper.tryRun<HttpClientResponse>(
-      () {
-        return CancellationTokenSource.register(
-          cancelToken,
-          _getResponse(resolved),
-        );
-      },
-      cancelToken: cancelToken,
-      timeRetry: timeRetry,
-      retries: retries,
-    );
+    return null;
   }
 
   @override

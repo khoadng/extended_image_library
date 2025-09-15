@@ -9,6 +9,7 @@ environment:
 
 dependencies:
   crypto: ^3.0.0
+  dio: ^5.9.0
   flutter:
     sdk: flutter
   http_client_helper: ^3.0.0

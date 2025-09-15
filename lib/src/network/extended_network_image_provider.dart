@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:typed_data';
+import 'package:dio/dio.dart';
 import 'package:extended_image_library/src/extended_image_provider.dart';
 import 'package:flutter/painting.dart';
-import 'package:http_client_helper/http_client_helper.dart';
 import 'network_image_io.dart'
     if (dart.library.js_util) 'network_image_web.dart' as network_image;
 
@@ -21,7 +21,7 @@ abstract class ExtendedNetworkImageProvider
     int retries,
     Duration? timeLimit,
     Duration timeRetry,
-    CancellationToken? cancelToken,
+    CancelToken? cancelToken,
     String? cacheKey,
     bool printError,
     bool cacheRawData,
@@ -51,7 +51,7 @@ abstract class ExtendedNetworkImageProvider
   Map<String, String>? get headers;
 
   /// Token to cancel network request
-  CancellationToken? get cancelToken;
+  CancelToken? get cancelToken;
 
   /// Custom cache key
   String? get cacheKey;
